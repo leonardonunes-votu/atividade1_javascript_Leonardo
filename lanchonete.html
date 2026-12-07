@@ -7,16 +7,14 @@
     <link rel="stylesheet" href="./_css/style.css">
 </head>
 <body>
-    <h1>Lanchonete</h1>
-    <hr>
 
     <script>
         function pulaLinha(){
             document.write("<br>" + "<br>");
         }
 
-        function mostra(frase){
-            document.write(frase);
+        function mostra(texto){
+            document.write(texto);
             pulaLinha();
         }
 
@@ -41,15 +39,28 @@
 
         let nomeCliente = prompt("Qual é o nome do Cliente?");
         let qtdCoxinha = prompt(nomeCliente + ", quantas coxinhas você quer?");
-        let qtdSuco = prompt(nomeCliente + ", quantos sucos você?");
+        let qtdSuco = prompt(nomeCliente + ", quantos sucos você quer?");
         let qtdPaoQueijo = prompt(nomeCliente + ", quantos pães de queijo você quer?");
         
         let subtotalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
         let subtotalSuco = calculaSubtotal(precoSuco, qtdSuco);
         let subtotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
-        let valorPago = prompt(nomeCliente + ", o total com desconto é" + aplicaDesconto + ". Quanto você vai pagar?");
 
+        let total = subtotalCoxinha + subtotalSuco + subtotalPaoQueijo;
+        let desconto = aplicaDesconto(total, 20);
+        let totalComDesconto = total - desconto;
 
+        let valorPago = prompt(nomeCliente + ", o total com desconto é " + totalComDesconto + ". Quanto você vai pagar?");
+        let troco = calculaTroco(valorPago, totalComDesconto);
+
+        mostra("Pedido de(a) " + nomeCliente);
+        mostra("Coxinhas: " + subtotalCoxinha);
+        mostra("Sucos: " + subtotalSuco);
+        mostra("Pães de Queijo: " + subtotalPaoQueijo);
+        mostra("Total do pedido: " + total);
+        mostra("Total com 20% de desconto: " + totalComDesconto);
+        mostra("Valor pago: R$" + valorPago);
+        mostra("Troco: R$" + troco);
     </script>
 </body>
 </html>

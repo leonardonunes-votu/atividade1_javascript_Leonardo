@@ -47,20 +47,19 @@
         let subtotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
 
         let total = subtotalCoxinha + subtotalSuco + subtotalPaoQueijo;
-        let desconto = aplicaDesconto(total, 20);
-        let totalComDesconto = total - desconto;
+        let totalComDesconto = aplicaDesconto(total, 20);
 
-        let valorPago = prompt(nomeCliente + ", o total com desconto é " + totalComDesconto + ". Quanto você vai pagar?");
+        let valorPago = prompt(nomeCliente + ", o total com desconto é R$" + totalComDesconto.toFixed(2) + ". Quanto você vai pagar?");
         let troco = calculaTroco(valorPago, totalComDesconto);
 
-        mostra("Pedido de(a) " + nomeCliente);
+        mostra("Pedido de " + nomeCliente);
         mostra("Coxinhas: " + subtotalCoxinha);
         mostra("Sucos: " + subtotalSuco);
         mostra("Pães de Queijo: " + subtotalPaoQueijo);
-        mostra("Total do pedido: " + total);
-        mostra("Total com 20% de desconto: " + totalComDesconto);
+        mostra("Total do pedido: R$" + total);
+        mostra("Total com 20% de desconto: R$" + totalComDesconto);
         mostra("Valor pago: R$" + valorPago);
-        mostra("Troco: R$" + troco);
+        mostra("Troco: R$" + troco.toFixed(2));
     </script>
 </body>
 </html>

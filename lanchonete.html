@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1</title>
+    <link rel="stylesheet" href="./_css/style.css">
+</head>
+<body>
+    <h1>Lanchonete</h1>
+    <hr>
+
+    <script>
+        function pulaLinha(){
+            document.write("<br>" + "<br>");
+        }
+
+        function mostra(frase){
+            document.write(frase);
+            pulaLinha();
+        }
+
+        function calculaSubtotal(preco, quantidade) {
+            return preco * quantidade;
+
+        }
+
+        function aplicaDesconto(valor, percentual) {
+            return valor - (valor * percentual / 100);
+
+        }
+
+        function calculaTroco(valorPago, valorTotal) {
+            return valorPago - valorTotal;
+
+        }
+
+        let precoCoxinha = 7;
+        let precoSuco = 6;
+        let precoPaoQueijo = 3.5;
+
+        let nomeCliente = prompt("Qual é o nome do Cliente?");
+        let qtdCoxinha = prompt(nomeCliente + ", quantas coxinhas você quer?");
+        let qtdSuco = prompt(nomeCliente + ", quantos sucos você?");
+        let qtdPaoQueijo = prompt(nomeCliente + ", quantos pães de queijo você quer?");
+        
+        let subtotalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
+        let subtotalSuco = calculaSubtotal(precoSuco, qtdSuco);
+        let subtotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
+        let valorPago = prompt(nomeCliente + ", o total com desconto é" + aplicaDesconto + ". Quanto você vai pagar?");
+
+
+    </script>
+</body>
+</html>
